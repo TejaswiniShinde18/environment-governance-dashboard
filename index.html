@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    />
+    <title>Environment Governance Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Standalone Tool Demo</p>
+        <h1>Environment Governance Dashboard</h1>
+        <p class="subtitle">
+          Book AWS-account-based environments, track owners and duration, and flag idle or expired usage without changing existing project repos.
+        </p>
+      </div>
+      <button id="resetDemoButton" class="secondary-button" type="button">Reset Demo Data</button>
+    </header>
+
+    <main class="layout">
+      <section class="summary-grid" aria-label="Environment summary">
+        <article class="summary-card">
+          <span id="totalCount" class="summary-value">0</span>
+          <span class="summary-label">Total Environments</span>
+        </article>
+        <article class="summary-card">
+          <span id="bookedCount" class="summary-value">0</span>
+          <span class="summary-label">Booked</span>
+        </article>
+        <article class="summary-card">
+          <span id="freeCount" class="summary-value">0</span>
+          <span class="summary-label">Free</span>
+        </article>
+        <article class="summary-card warning">
+          <span id="attentionCount" class="summary-value">0</span>
+          <span class="summary-label">Needs Attention</span>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Book Environment</h2>
+              <p>Choose an environment and enter owner details.</p>
+            </div>
+          </div>
+
+          <form id="bookingForm" class="form">
+            <label>
+              Environment
+              <select id="environmentSelect" required></select>
+            </label>
+
+            <label>
+              Owner Email
+              <input id="ownerEmail" type="email" placeholder="name@company.com" required />
+            </label>
+
+            <label>
+              Admin Email
+              <input id="adminEmail" type="email" placeholder="admin@company.com" required />
+            </label>
+
+            <label>
+              Purpose
+              <input id="purpose" type="text" maxlength="120" placeholder="Testing ingestion changes" required />
+            </label>
+
+            <div class="form-row">
+              <label>
+                Booked From
+                <input id="bookedFrom" type="date" required />
+              </label>
+
+              <label>
+                Booked Till
+                <input id="bookedTill" type="date" required />
+              </label>
+            </div>
+
+            <div id="bookingWarning" class="booking-warning" hidden>
+              <strong>Environment already occupied</strong>
+              <p id="bookingWarningText"></p>
+              <div class="warning-actions">
+                <button id="continueBookingButton" class="primary-button" type="button">Yes, continue with same environment</button>
+                <button id="chooseDifferentButton" class="secondary-button" type="button">No, choose different environment</button>
+              </div>
+            </div>
+
+            <button class="primary-button" type="submit">Book Environment</button>
+            <p id="formMessage" class="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Notifications</h2>
+              <p>Environments are flagged when expired or idle.</p>
+            </div>
+          </div>
+          <div id="notificationList" class="notification-list"></div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>All Environments</h2>
+            <p>Each AWS account represents one environment.</p>
+          </div>
+          <button id="auditButton" class="secondary-button" type="button">Run Audit</button>
+        </div>
+        <div id="environmentGrid" class="environment-grid"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
